@@ -80,8 +80,36 @@ namespace StudentRegistrationApplication
 
             string program = cmbProgram.Text;
 
-            MessageBox.Show("Student name: " + firstName + " " + middleName + " " + lastName + "\nGender: " + gender + "\nDate of birth: " + day + "/" + month + "/" + year + "\nProgram: " +  program);
+                ShowStudent(firstName, middleName, lastName);
+                ShowStudent(firstName, middleName, lastName, gender);
+                ShowStudent(firstName, middleName, lastName, gender, program);
+
             }
+        }
+
+        private void btnBrowse_Click(object sender, EventArgs e)
+        {
+            openFileDialog1.Filter = "Image Files|*.jpg;*.png;*.bmp";
+
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                pictureBox1.Image = Image.FromFile(openFileDialog1.FileName);
+            }
+        }
+
+        public void ShowStudent(string firstName, string middleName, string lastName)
+        {
+            MessageBox.Show("Name: " + firstName + " " + middleName + " " + lastName);
+        }
+
+        public void ShowStudent(string firstName, string middleName, string lastName, string gender)
+        {
+            MessageBox.Show("Name: " + firstName + " " + middleName + " " + lastName + "\nGender: " + gender);
+        }
+
+        public void ShowStudent(string firstName, string middleName, string lastName, string gender, string program)
+        {
+            MessageBox.Show("Name: " + firstName + " " + middleName + " " + lastName + "\nGender: " + gender + "\nProgram: " + program);
         }
     }
 }
